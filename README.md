@@ -1,23 +1,34 @@
-# Encoder 🛠️
+# Encoder — URL & Base64 Tool
 
-A minimal, mobile-friendly web utility for encoding and decoding:
+A minimal, browser-only web utility for encoding and decoding:
 
-- 🔗 **URLs** using `encodeURIComponent` and `decodeURIComponent`
-- 🧬 **Base64** strings using `btoa` and `atob`
+- **URLs** using `encodeURIComponent` and `decodeURIComponent`
+- **Base64** strings with full UTF-8 support (standard and URL-safe Base64)
 
----
+Live demo: [raul.viigipuu.ee/apps/encoder](https://raul.viigipuu.ee/apps/encoder/)
 
-## 🌐 Live Demo
+## Features
 
-👉 [https://raul.viigipuu.ee/apps/encoder](https://raul.viigipuu.ee/apps/encoder)
+- Encode and decode URL or UTF-8 Base64 strings
+- Swap result back to input or clear fields in one click
+- Inline validation errors (never mixed into the copyable output)
+- One-click copy to clipboard with fallback
+- Zero dependencies — plain HTML, CSS, and JavaScript
 
----
+## Usage
 
-## 🚀 Features
+Open `public/index.html` in a browser.
 
-- Encode or decode URL strings
-- Encode or decode Base64 text
-- Copy results to clipboard with ✅ feedback
-- Responsive design — works well on desktop and mobile
+## Deployment
 
----
+Before uploading a release, update local CSS, JavaScript, and favicon URLs with a
+new cache-busting version and regenerate `upload_map.json`:
+
+```sh
+jbang update.java
+deploy_ftp
+```
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.

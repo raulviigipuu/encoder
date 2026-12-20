@@ -1,40 +1,52 @@
-/* base.css */
-/* ========== Typography & Base Layout ========== */
 :root {
-    --font-lg: 1.75rem;
-    --font-md: 1rem;
-    --font-sm: 0.85rem;
+    --font-body: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --text: #14281d;
+    --muted: #4b6b58;
+    --surface: #f7fdf6;
+    --surface-strong: #ffffff;
+    --forest: #1f8a5b;
+    --forest-deep: #135e3d;
+    --olive: #4a9d4e;
+    --amber: #d97706;
+    --amber-deep: #9a5204;
+    --danger: #c9333e;
+    --danger-bg: #fff1f2;
+    --border: rgba(20, 40, 29, 0.12);
+    --shadow: 0 24px 70px rgba(20, 62, 38, 0.18);
+}
+
+html {
+    min-height: 100%;
+    overflow-x: hidden;
 }
 
 body {
-    font-family: system-ui, sans-serif;
-    font-size: var(--font-md);
-    background-color: #f9f9f9;
-    display: flex;
-    flex-direction: column;
     min-height: 100vh;
+    min-height: 100svh;
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 16% 14%, rgba(227, 248, 216, 0.95) 0 16rem, transparent 16.1rem),
+        radial-gradient(circle at 88% 14%, rgba(253, 230, 138, 0.85) 0 14rem, transparent 14.1rem),
+        linear-gradient(145deg, #e3f8d8 0%, #b7e4c7 48%, #fde68a 100%);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: var(--font-lg);
+button {
+    cursor: pointer;
 }
 
-footer {
-    text-align: center;
+button:focus-visible,
+textarea:focus-visible {
+    outline: 4px solid rgba(31, 138, 91, 0.55);
+    outline-offset: 2px;
+}
+
+.noscript {
+    margin: 1rem;
     padding: 1rem;
-    font-size: var(--font-sm);
-    background-color: #eee;
-    margin-top: auto;
-}
-
-.container {
-    flex: 1;
-    max-width: 600px;
-    margin: 2rem auto;
-    padding: 2rem 1.5rem;
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text);
 }

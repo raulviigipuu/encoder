@@ -1,97 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Simple tool for URL and Base64 encoding/decoding.">
-    <title>URL & Base64 Tool</title>
-
-    <!-- Favicon -->
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-
-    <link rel="canonical" href="https://raul.viigipuu.ee/apps/encoder">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/styles.css">
-
-    <script src="js/script.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Encoder — URL &amp; Base64 Tool</title>
+    <meta name="description"
+        content="Fast, browser-only utility for URL and UTF-8 Base64 encoding and decoding.">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="URL & Base64 Decoder">
-    <meta property="og:description" content="Simple tool for URL and Base64 encoding/decoding.">
+    <meta property="og:title" content="Encoder — URL &amp; Base64 Tool">
+    <meta property="og:description"
+        content="Fast, browser-only utility for URL and UTF-8 Base64 encoding and decoding.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://raul.viigipuu.ee/apps/encoder">
-    <meta property="og:image" content="https://raul.viigipuu/apps/encoder/images/og-image.jpg">
+    <meta property="og:url" content="https://raul.viigipuu.ee/apps/encoder/">
+    <meta property="og:image" content="https://raul.viigipuu.ee/apps/encoder/images/og-preview.jpg">
+    <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="URL & Base64 Tool">
-    <meta name="twitter:description" content="Simple tool for URL and Base64 encoding/decoding.">
-    <meta name="twitter:image" content="https://raul.viigipuu/apps/encoder/images/og-image.jpg">
-    <meta name="twitter:url" content="https://raul.viigipuu/apps/encoder">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Encoder — URL &amp; Base64 Tool">
+    <meta name="twitter:description"
+        content="Fast, browser-only utility for URL and UTF-8 Base64 encoding and decoding.">
+    <meta name="twitter:image" content="https://raul.viigipuu.ee/apps/encoder/images/og-preview.jpg">
+    <meta name="twitter:url" content="https://raul.viigipuu.ee/apps/encoder/">
+
+    <link rel="canonical" href="https://raul.viigipuu.ee/apps/encoder/">
+    <link rel="icon" href="favicon.ico?v=20261220002549" type="image/x-icon">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css?v=20261220002549">
+    <link rel="stylesheet" href="css/base.css?v=20261220002549">
+    <link rel="stylesheet" href="css/style.css?v=20261220002549">
 
     <!-- JSON-LD -->
     <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "URL & Base64 Tool",
-    "url": "https://raul.viigipuu.ee/apps/encoder",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "All",
-    "description": "Simple tool for URL and Base64 encoding/decoding.",
+    "name": "Encoder — URL & Base64 Tool",
+    "url": "https://raul.viigipuu.ee/apps/encoder/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "description": "Fast, browser-only utility for URL and UTF-8 Base64 encoding and decoding.",
+    "image": "https://raul.viigipuu.ee/apps/encoder/images/og-preview.jpg",
     "author": {
       "@type": "Person",
       "name": "Raul Viigipuu",
-      "url": "https://raul.viigipuu.ee"
+      "url": "https://raul.viigipuu.ee/"
     },
     "browserRequirements": "Requires JavaScript enabled",
     "inLanguage": "en"
   }
   </script>
+
+    <script src="js/script.js?v=20261220002549" defer></script>
 </head>
 
 <body>
-    <main>
-        <h1>🛠️ URL & Base64 Utility</h1>
+    <noscript>
+        <div class="noscript">JavaScript is required to encode and decode URL or Base64 strings.</div>
+    </noscript>
 
-        <section>
-            <h2>🔗 URL Encoder / Decoder</h2>
-            <textarea id="urlInput" placeholder="Enter text or encoded URL..."></textarea>
-            <div class="button-group">
-                <button id="encodeUrlBtn">Encode URL</button>
-                <button id="decodeUrlBtn">Decode URL</button>
-            </div>
-            <div class="output">
-                <label for="urlOutput">Result:</label>
-                <textarea id="urlOutput" readonly></textarea>
-                <button class="copyBtn" data-target="urlOutput">Copy</button>
-                <span class="copyMessage" id="copyMessage-urlOutput"></span>
-            </div>
-        </section>
+    <main class="app-shell" aria-labelledby="app-title">
+        <section class="encoder-stage">
+            <header class="stage-header">
+                <p class="eyebrow">URL &amp; UTF-8 Base64</p>
+                <h1 id="app-title">Encoder</h1>
+            </header>
 
-        <section>
-            <h2>🧬 Base64 Encoder / Decoder</h2>
-            <textarea id="base64Input" placeholder="Enter text or base64 string..."></textarea>
-            <div class="base64-buttons">
-                <button id="encodeBase64Btn">Encode Base64</button>
-                <button id="decodeBase64Btn">Decode Base64</button>
-            </div>
-            <div class="output">
-                <label for="base64Output">Result:</label>
-                <textarea id="base64Output" readonly></textarea>
-                <button class="copyBtn" data-target="base64Output">Copy</button>
-                <span class="copyMessage" id="copyMessage-base64Output"></span>
+            <div class="tools-stack">
+                <!-- URL Encoder / Decoder -->
+                <section class="tool-card" aria-labelledby="url-heading">
+                    <div class="tool-card-header">
+                        <h2 id="url-heading" class="tool-title">URL Encoder / Decoder</h2>
+                        <span class="tool-badge">URI</span>
+                    </div>
+
+                    <label class="field">
+                        <span class="field-label">Input</span>
+                        <textarea id="urlInput" spellcheck="false" placeholder="Enter text or encoded URL..."></textarea>
+                    </label>
+
+                    <div class="action-row">
+                        <button id="encodeUrlBtn" class="btn btn-primary" type="button">Encode</button>
+                        <button id="decodeUrlBtn" class="btn btn-amber" type="button">Decode</button>
+                        <button id="swapUrlBtn" class="btn btn-secondary" type="button">Swap</button>
+                        <button id="clearUrlBtn" class="btn btn-secondary" type="button">Clear</button>
+                    </div>
+
+                    <p id="urlError" class="error-banner" role="alert" hidden></p>
+
+                    <label class="field">
+                        <span class="field-label">Result</span>
+                        <textarea id="urlOutput" readonly spellcheck="false"></textarea>
+                    </label>
+
+                    <div class="output-footer">
+                        <button class="btn btn-secondary copyBtn" type="button" data-target="urlOutput">Copy result</button>
+                        <span class="copy-feedback" id="copyMessage-urlOutput" role="status" aria-live="polite" hidden></span>
+                    </div>
+                </section>
+
+                <!-- Base64 Encoder / Decoder -->
+                <section class="tool-card" aria-labelledby="base64-heading">
+                    <div class="tool-card-header">
+                        <h2 id="base64-heading" class="tool-title">Base64 Encoder / Decoder</h2>
+                        <span class="tool-badge">UTF-8</span>
+                    </div>
+
+                    <label class="field">
+                        <span class="field-label">Input</span>
+                        <textarea id="base64Input" spellcheck="false" placeholder="Enter UTF-8 text or Base64 string..."></textarea>
+                    </label>
+
+                    <div class="action-row">
+                        <button id="encodeBase64Btn" class="btn btn-primary" type="button">Encode</button>
+                        <button id="decodeBase64Btn" class="btn btn-amber" type="button">Decode</button>
+                        <button id="swapBase64Btn" class="btn btn-secondary" type="button">Swap</button>
+                        <button id="clearBase64Btn" class="btn btn-secondary" type="button">Clear</button>
+                    </div>
+
+                    <p id="base64Error" class="error-banner" role="alert" hidden></p>
+
+                    <label class="field">
+                        <span class="field-label">Result</span>
+                        <textarea id="base64Output" readonly spellcheck="false"></textarea>
+                    </label>
+
+                    <div class="output-footer">
+                        <button class="btn btn-secondary copyBtn" type="button" data-target="base64Output">Copy result</button>
+                        <span class="copy-feedback" id="copyMessage-base64Output" role="status" aria-live="polite" hidden></span>
+                    </div>
+                </section>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>🍪 This site does not use cookies.</p>
-    </footer>
     <script>
         // Put domain into the recorded path so each site stays separable
         window.goatcounter = {
